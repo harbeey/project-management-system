@@ -1,0 +1,290 @@
+.dashboardLayout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh; /* Make it full viewport height */
+  gap: 20px;
+  opacity: 0;
+  animation: fadeInAnimation 0.5s ease-out forwards;
+  overflow-x: hidden; /* Prevent horizontal scrolling on the main layout */
+  padding: 0; /* Remove padding from here */
+  background-image: linear-gradient(
+    135deg,
+    #0b2a7a 0%,
+    #0e3ca8 45%,
+    #0a2d6e 100%
+  );
+  min-height: calc(100vh - 60px); /* Adjust for header */
+  background-attachment: fixed;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #ffffff;
+}
+
+@keyframes fadeInAnimation {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Header --- */
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 20px; /* Add horizontal padding here */
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.headerTitle {
+  text-align: center;
+}
+
+.headerTitle h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #f6bf42;
+  margin: 0 0 0.5rem 0;
+}
+
+.headerTitle p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center; /* Align items vertically */
+  flex-wrap: wrap;
+  padding: 0 16px;
+  gap: 20px;
+}
+
+.memberStack {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.memberAvatar {
+  width: 32px; /* Smaller size for avatars */
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.memberAvatar:hover {
+  transform: translateY(-2px);
+}
+
+.memberAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memberActions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.memberAvatar:hover .memberActions {
+  opacity: 1;
+}
+
+.roleSelect {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.removeMemberButton {
+  background-color: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.removeMemberButton:hover {
+  background-color: #c0392b;
+}
+
+.inviteButton {
+  background-color: #2ecc71;
+  color: #fff;
+  border: none;
+  padding: 10px 15px; /* Adjusted padding to match search input height */
+  border-radius: 5px;
+  font-size: 16px; /* Adjusted font size */
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex; /* To align icon and text */
+  align-items: center;
+  gap: 8px;
+}
+
+.inviteButton:hover {
+  background-color: #27ae60;
+}
+
+.searchBar {
+  position: relative;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.searchInput {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 10px 16px 10px 40px;
+  font-size: 14px;
+  color: #ffffff;
+  width: 280px;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #f6bf42;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.filterControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.filterLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.filterSelect {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.sortControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sortLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #cbd5e1;
+}
+
+.sortSelect {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+/* --- Main Grid Layout --- */
+.mainGrid {
+  display: grid;
+  grid-template-columns: 1fr; /* Full width for the board */
+  grid-template-rows: 1fr;
+  grid-template-areas: "board"; /* Only board area */
+  gap: 0; /* No gap */
+  min-height: 0;
+  height: 100%;
+  padding: 0 16px 16px 16px; /* Adjust padding */
+}
+
+.boardArea {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.sidebar {
+  display: none; /* Hide sidebar */
+}
+
+.sidebarSection {
+  display: none; /* Hide sidebar sections */
+}
+
+.finishedTasksSection {
+  display: none; /* Hide finished tasks section */
+}
+
+@media (max-width: 1024px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "board";
+  }
+  .sidebar {
+    display: none;
+  }
+  .headerControls {
+    flex-direction: row; /* Keep controls in a row on smaller screens */
+    align-items: center;
+    padding: 0;
+    gap: 10px;
+  }
+  .searchInput {
+    width: 100%; /* Full width search input on smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .headerControls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,126 @@
+.hubContainer {
+  padding: 3rem;
+  background-image: linear-gradient(135deg, #0b2a7a 0%, #0e3ca8 45%, #0a2d6e 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hubLayout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.rightColumn {
+  /* No specific styles needed for the right column */
+}
+
+.hubHeader h1 {
+  font-size: 2.5rem;
+  color: #ffffff;
+}
+
+.createBoardCard {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 2.5rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.createBoardCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.createBoardCard h2 {
+  font-size: 2rem;
+  color: #f6bf42;
+  margin-bottom: 1rem;
+}
+
+.createBoardCard p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.templatesSection h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: #ffffff;
+}
+
+.templateCard {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.templateCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.templateCard h3 {
+  font-size: 1.5rem;
+  color: #f6bf42;
+  margin-bottom: 1rem;
+}
+
+.templateCard p {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.boardManagerSection h2 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: #ffffff;
+}
+
+.boardList {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.boardItem {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  border-radius: 5px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.boardItemHeader h3 {
+  font-size: 1.4rem;
+  color: #f6bf42;
+}
+
+.boardItemActions button {
+  margin-left: 1rem;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.boardItemActions button:hover {
+  background-color: #0056b3;
+}

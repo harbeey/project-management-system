@@ -1,0 +1,50 @@
+.hamburgerMenuContainer {
+  position: relative;
+}
+
+.hamburgerButton {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.menu {
+  position: fixed;
+  top: 0;
+  left: -300px;
+  width: 300px;
+  height: 100%;
+  background-image: linear-gradient(135deg, #0b2a7a 0%, #0e3ca8 45%, #0a2d6e 100%);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  transition: left 0.3s ease-in-out;
+  z-index: 1000;
+  padding-top: 4rem;
+}
+
+.menu.open {
+  left: 0;
+}
+
+.menu nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu nav li {
+  padding: 1rem 2rem;
+}
+
+.menu nav a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 1.2rem;
+  display: block;
+  transition: color 0.2s ease-in-out;
+}
+
+.menu nav a:hover {
+  color: #f6bf42;
+}

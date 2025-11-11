@@ -1,0 +1,186 @@
+/* src/ChatWindow.module.css */
+
+.chatWindow {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 350px;
+  height: 450px;
+  background-color: #0a2d6e;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.chatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background-color: #0e3ca8;
+  color: white;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chatHeader h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.closeButton:hover {
+  opacity: 1;
+}
+
+.chatMessages {
+  flex-grow: 1;
+  padding: 1rem;
+  overflow-y: auto;
+  background-color: #0b2a7a;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.messageItem {
+  display: flex;
+  gap: 0.5rem; /* Add some space between avatar and message bubble */
+  align-items: flex-start; /* Align items to the top for multi-line messages */
+}
+
+.messageItem.sent {
+  justify-content: flex-end;
+  flex-direction: row-reverse; /* Reverse order for sent messages to put avatar on the right */
+}
+
+.messageItem.received {
+  justify-content: flex-start;
+}
+
+.avatar {
+  width: 32px; /* Smaller fixed width */
+  height: 32px; /* Smaller fixed height */
+  border-radius: 50%; /* Make it circular */
+  object-fit: cover;
+  flex-shrink: 0; /* Prevent avatar from shrinking */
+  margin-top: 4px; /* Adjust vertical alignment with message content */
+}
+
+.messageBubble {
+  display: flex;
+  flex-direction: column;
+  max-width: 80%; /* Keep message bubble within reasonable width */
+}
+
+.messageHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.messageItem.sent .messageHeader {
+  justify-content: flex-end; /* Align sender name and timestamp to the right for sent messages */
+}
+
+.messageContent {
+  max-width: 80%;
+  padding: 0.6rem 0.9rem;
+  border-radius: 15px;
+  color: white;
+  font-size: 0.9rem;
+  position: relative;
+  word-wrap: break-word;
+  line-height: 1.4; /* Improve readability */
+}
+
+.messageItem.sent .messageContent {
+  background-color: #f6bf42; /* Accent color for sent messages */
+  color: #0a2d6e;
+  border-bottom-right-radius: 2px;
+  text-align: left; /* Ensure text is left-aligned within the bubble */
+}
+
+.messageItem.received .messageContent {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.1
+  ); /* Lighter background for received */
+  border-bottom-left-radius: 2px;
+}
+
+.messageSender {
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.8); /* Slightly muted sender name */
+  font-size: 0.8rem; /* Slightly smaller sender name */
+}
+
+.messageItem.sent .messageSender {
+  color: #0a2d6e; /* Darker sender name for sent messages */
+}
+
+.messageTimestamp {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+  white-space: nowrap; /* Prevent timestamp from wrapping */
+}
+
+.messageItem.sent .messageTimestamp {
+  color: rgba(0, 0, 0, 0.5);
+}
+
+.chatInputForm {
+  display: flex;
+  padding: 0.8rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #0e3ca8;
+}
+
+.chatInput {
+  flex-grow: 1;
+  padding: 0.6rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(0, 0, 0, 0.2);
+  color: white;
+  border-radius: 20px;
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.chatInput:focus {
+  outline: none;
+  border-color: #f6bf42;
+}
+
+.sendButton {
+  background-color: #f6bf42;
+  color: #0a2d6e;
+  border: none;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sendButton:hover {
+  background-color: #f8c960;
+}

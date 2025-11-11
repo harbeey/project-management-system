@@ -1,0 +1,87 @@
+.taskComposer {
+  margin: 8px 0;
+  padding: 4px;
+  background: #0f172a;
+  border: 1px solid #334155;
+}
+
+.taskComposerCard {
+  background: #293548;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.taskComposerInput {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.taskComposerInput::placeholder {
+  color: #94a3b8;
+}
+
+.taskComposerActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 4px 4px;
+}
+
+.taskComposerAddButton {
+  background: #f6bf42;
+  color: #0f172a;
+  border: none;
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.taskComposerAddButton:hover:not(:disabled) {
+  background: #f8c960;
+}
+
+.taskComposerAddButton:disabled {
+  background: #475569;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.taskComposerCancelButton {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 24px;
+  line-height: 1;
+  padding: 0 8px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.taskComposerCancelButton:hover {
+  color: white;
+}
+
+.openComposerButton {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  color: #94a3b8;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+}
+
+.openComposerButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}

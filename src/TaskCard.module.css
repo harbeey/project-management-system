@@ -1,0 +1,235 @@
+.taskDragHandle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.taskCard {
+  background: #1e293b; /* Darker, more integrated look */
+  border-left: 3px solid transparent; /* For priority indicator */
+  padding: 12px 12px 12px 40px; /* More space on the left for handle and checkbox */
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.24);
+  display: flex;
+  gap: 8px;
+}
+
+.taskCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25), 0 3px 6px rgba(0, 0, 0, 0.22);
+  background: #283447;
+}
+
+.taskCard:hover .taskDragHandle {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.taskCompleteButton {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+}
+
+.taskCompleteButton:hover {
+  color: #10b981;
+}
+
+.taskCard.dragging {
+  opacity: 0.9;
+  transform: rotate(3deg) scale(1.05);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+  cursor: grabbing;
+}
+
+.taskCardContent {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.taskCardTitle {
+  font-weight: 500;
+  color: #e2e8f0;
+  font-size: 15px;
+  flex-grow: 1;
+  padding: 0;
+  cursor: text;
+}
+
+.taskCardTitle.completed {
+  text-decoration: line-through;
+  color: #94a3b8;
+  opacity: 0.7;
+}
+.taskCardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.taskCardMeta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.descriptionIcon {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  color: #a0aec0;
+}
+.dueDate {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #cbd5e1;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+  width: fit-content;
+}
+
+.dueDate.overdue {
+  color: #f87171;
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.taskCard.overdue {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+}
+
+.lastUpdated {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 8px;
+  text-align: right;
+}
+
+.taskCardLabels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.taskLabel {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.taskCardAssignees {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.memberAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #64748b; /* Default background for initials */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.memberAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.taskCardActions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+}
+
+.quickEditButton {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #f6bf42; /* Change to yellow */
+  opacity: 0.7; /* Make it slightly transparent */
+  cursor: pointer;
+  padding: 6px;
+  transition: all 0.2s ease;
+}
+
+.quickEditButton:hover {
+  background: rgba(255, 255, 255, 0.15);
+  opacity: 1; /* Full opacity on hover */
+}
+
+.editButton {
+  color: #3b82f6; /* Blue */
+}
+
+.editButton:hover {
+  color: #60a5fa; /* Lighter blue on hover */
+}
+
+.collaborateButton {
+  color: #10b981; /* Green */
+}
+
+.collaborateButton:hover {
+  color: #34d399; /* Lighter green on hover */
+}
+.highPriority {
+  border-left-color: #ef4444;
+}
+.mediumPriority {
+  border-left-color: #f59e0b; /* Orange/Yellow */
+}
+
+.lowPriority {
+  border-left-color: #3b82f6; /* Blue */
+}

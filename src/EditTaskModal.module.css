@@ -1,0 +1,248 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: #1e293b; /* Dark background */
+  border: 1px solid #334155; /* Darker border */
+  width: 90%;
+  max-width: 650px; /* Widened the panel */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #334155;
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: 1.5rem; /* Larger title */
+  font-weight: 600;
+  color: #f6bf42; /* Accent color for title */
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  font-size: 1.75rem;
+  cursor: pointer;
+  color: #94a3b8;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.closeButton:hover {
+  color: #ffffff;
+}
+
+.modalBody {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formGroup label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #94a3b8; /* Lighter label color */
+}
+
+.formInput,
+.formTextarea,
+.formSelect {
+  width: 100%;
+  box-sizing: border-box; /* This will fix the alignment */
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid #475569; /* Darker border */
+  font-size: 1rem;
+  color: #ffffff; /* White text */
+  transition: border-color 0.2s, box-shadow 0.2s;
+  border-radius: 6px;
+}
+
+.formInput:focus,
+.formTextarea:focus,
+.formSelect:focus {
+  outline: none;
+  border-color: #f6bf42; /* Accent color on focus */
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: #162033; /* Darker footer background */
+  border-top: 1px solid #334155;
+}
+
+.mainActions {
+  display: flex;
+  gap: 12px;
+}
+
+.saveButton,
+.cancelButton,
+.deleteButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.saveButton {
+  background-color: #f6bf42;
+  color: #0a2d6e;
+}
+
+.saveButton:hover:not(:disabled) {
+  background-color: #f8c960;
+}
+
+.saveButton:disabled {
+  background-color: #4a5568;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.cancelButton {
+  background-color: transparent;
+  border-color: rgba(255, 255, 255, 0.3);
+  color: white;
+}
+
+.cancelButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.deleteButton {
+  color: #e53e3e;
+  background: none;
+  padding: 8px; /* Give it some space */
+  margin-right: auto; /* Push main actions to the right */
+}
+
+.deleteButton:hover {
+  background-color: #fed7d7;
+}
+
+.labelsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid #475569;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.taskLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+.removeLabelButton {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0 2px;
+  transition: color 0.2s;
+}
+
+.removeLabelButton:hover {
+  color: #ffffff;
+}
+
+.labelInput {
+  flex-grow: 1;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  font-size: 0.9rem;
+  color: #ffffff;
+  min-width: 100px;
+}
+
+.labelInput:focus {
+  outline: none;
+}
+
+.addLabelButton {
+  background-color: #3b82f6;
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.addLabelButton:hover:not(:disabled) {
+  background-color: #2563eb;
+}
+
+.addLabelButton:disabled {
+  background-color: #4a5568;
+  cursor: not-allowed;
+  opacity: 0.6;
+}

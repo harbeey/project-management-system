@@ -1,0 +1,11 @@
+.dropZone {
+  height: 8px;
+  transition: background-color 0.2s ease, height 0.2s ease;
+  margin: 2px 0;
+  border-radius: 4px;
+}
+
+.dropZoneOver {
+  background-color: rgba(246, 191, 66, 0.4);
+  height: 60px;
+}
